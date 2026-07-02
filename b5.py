@@ -1,3 +1,24 @@
+# input
+# API sử dụng phương thức DELETE với endpoint
+# order_id là tham số
+# Output
+# Mọi phản hồi của API, dù thành công hay thất bại, đều phải có cùng một cấu trúc JSON gồm 6 trường:
+# statusCode: Mã trạng thái HTTP.
+# message: Thông báo kết quả xử lý.
+# data: Dữ liệu trả về khi xử lý thành công, nếu lỗi sẽ là null.
+# error: Nội dung lỗi, nếu thành công sẽ là null.
+# timestamp: Thời điểm hệ thống trả về phản hồi.
+# path: Đường dẫn API mà client đã gọi.
+
+# Client gửi yêu cầu DELETE /orders/{order_id} đến FastAPI.
+# FastAPI tiếp nhận request và kiểm tra dữ liệu đầu vào.
+# Nếu dữ liệu không hợp lệ, RequestValidationError được phát sinh và Global Validation Handler sẽ trả về response JSON gồm 6 trường.
+# Nếu dữ liệu hợp lệ, hệ thống tìm kiếm đơn hàng theo order_id.
+# Nếu không tìm thấy đơn hàng, chương trình phát sinh HTTPException(404) và Global HTTP Handler trả về phản hồi lỗi theo định dạng chuẩn.
+# Nếu tìm thấy đơn hàng nhưng trạng thái là DELIVERED, chương trình phát sinh HTTPException(400) và Global HTTP Handler tiếp tục chuẩn hóa dữ liệu phản hồi.
+# Nếu đơn hàng đang ở trạng thái PENDING, hệ thống cập nhật trạng thái thành CANCELLED và trả về phản hồi thành công theo đúng cấu trúc JSON đã quy định.
+# Nếu trong bất kỳ bước nào xuất hiện lỗi hệ thống ngoài dự kiến, Global Exception Handler sẽ bắt lỗi và trả về mã lỗi 500 Internal Server Error với đầy đủ 6 trường: statusCode, message, data, error, timestamp và path.
+
 from fastapi import FastAPI, HTTPException,status,Request
 from pydantic import BaseModel
 from typing import Optional, Any
